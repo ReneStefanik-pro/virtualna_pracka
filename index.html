@@ -217,7 +217,7 @@
   let maAvivaz = false;
   let intervalPrania = null;
 
-  // Možnosti nastavení
+  // Možnosti nastavení (opravené polia)
   const programy = ["BAVLNA", "SYNTETIKA", "RÝCHLE 15", "JEMNÉ", "ŽMÝKANIE"];
   const teploty =;
   const otacky =;
@@ -309,7 +309,7 @@
 
   function startPauza() {
     if (!zapnuta) return;
-    if (zasobnikOtvoreny) prepniZasobnik(); // automaticky zatvorí zásobník
+    if (zasobnikOtvoreny) prepniZasobnik();
 
     perie = !perie;
     const bubon = document.getElementById("bubon");
@@ -321,13 +321,12 @@
       voda.style.height = "45%";
       if (maPrasok) pena.style.height = maAvivaz ? "35%" : "20%";
 
-      // Striedanie otáčania bubna doľava a doprava ako reálna práčka
       let smerDoprava = true;
       bubon.classList.add("toc-doprava");
 
       intervalPrania = setInterval(() => {
         bubon.classList.remove("toc-doprava", "toc-dolava");
-        void bubon.offsetWidth; // reset animácie
+        void bubon.offsetWidth;
         if (smerDoprava) {
           bubon.classList.add("toc-dolava");
         } else {
@@ -352,16 +351,20 @@
     zastavBubon();
     idxProgram = 0;
     idxTeplota = 2;
-idxOtacky = 2;
-idxZnecistenie = 1;
-maPrasok = false;
-maAvivaz = false;
-document.getElementById("hladina-vody").style.height = "0%";
-document.getElementById("pena").style.height = "0%";
-// Reset tlačidiel dávkovača
-document.getElementById("btn-prasok").innerText = "+ Nasypať prášok";
-document.getElementById("btn-prasok").classList.remove("hotovo");
-document.getElementById("btn-avivaz").innerText = "+ Naliať aviváž";
-document.getElementById("btn-avivaz").classList.remove("hotovo");
-if (zapnuta) aktualizujDisplej();
-}
+    idxOtacky = 2;
+    idxZnecistenie = 1;
+    maPrasok = false;
+    maAvivaz = false;
+    document.getElementById("hladina-vody").style.height = "0%";
+    document.getElementById("pena").style.height = "0%";
+
+    document.getElementById("btn-prasok").innerText = "+ Nasypať prášok";
+    document.getElementById("btn-prasok").classList.remove("hotovo");
+    document.getElementById("btn-avivaz").innerText = "+ Naliať aviváž";
+    document.getElementById("btn-avivaz").classList.remove("hotovo");
+
+    if (zapnuta) aktualizujDisplej();
+  }
+</script>
+</body>
+</html>
