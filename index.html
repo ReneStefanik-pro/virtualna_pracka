@@ -27,7 +27,6 @@
     overflow: hidden;
   }
 
-  /* Obrázky z Procreate - neblokujú klikanie */
   .vrstva {
     position: absolute;
     top: 0;
@@ -114,7 +113,6 @@
   }
   .tlacidlo-img { z-index: 9; }
 
-  /* Ovládací panel pod práčkou na okamžité otestovanie + klikanie priamo na práčku */
   .ovladanie-lista {
     display: flex;
     flex-wrap: wrap;
@@ -180,11 +178,8 @@
     <img src="tl4.png" id="tl4" class="vrstva tlacidlo-img" alt="">
     <img src="tl5.png" id="tl5" class="vrstva tlacidlo-img" alt="">
   </div>
-
-  <!-- Stavový displej pod práčkou -->
   <div id="stav-riadok">Práčka je vypnutá (stlač Power)</div>
 
-  <!-- Tlačidlá na ovládanie -->
   <div class="ovladanie-lista">
     <button class="btn btn-power" onclick="zapniVypni()">⏻ Power</button>
     <button class="btn" onclick="otocKoliesko()">↻ Program</button>
@@ -199,26 +194,26 @@
   </div>
 
 <script>
-  let zapnuta = false;
-  let perie = false;
-  let zasobnikOtvoreny = false;
-  let maPrasok = false;
-  let maAvivaz = false;
-  let intervalPrania = null;
+  var zapnuta = false;
+  var perie = false;
+  var zasobnikOtvoreny = false;
+  var maPrasok = false;
+  var maAvivaz = false;
+  var intervalPrania = null;
 
-  const programy = new Array("BAVLNA", "SYNTETIKA", "RÝCHLE 15", "JEMNÉ", "ŽMÝKANIE");
-  const teploty = new Array("20", "30", "40", "60", "90");
-  const otacky = new Array("400", "800", "1000", "1200", "1400");
-  const znecistenia = new Array("Málo špinavé", "Stredne špinavé", "Veľmi špinavé");
+  var programy = ["BAVLNA", "SYNTETIKA", "RÝCHLE 15", "JEMNÉ", "ŽMÝKANIE"];
+  var teploty = ["20", "30", "40", "60", "90"];
+  var otacky = ["400", "800", "1000", "1200", "1400"];
+  var znecistenia = ["Málo špinavé", "Stredne špinavé", "Veľmi špinavé"];
 
-  let idxProgram = 0;
-  let idxTeplota = 2;
-  let idxOtacky = 2;
-  let idxZnecistenie = 1;
-  let uholKolieska = 0;
+  var idxProgram = 0;
+  var idxTeplota = 2;
+  var idxOtacky = 2;
+  var idxZnecistenie = 1;
+  var uholKolieska = 0;
 
   function aktualizujDisplej() {
-    const info = programy[idxProgram] + " | " + teploty[idxTeplota] + "°C | " + otacky[idxOtacky] + " ot. | " + znecistenia[idxZnecistenie];
+    var info = programy[idxProgram] + " | " + teploty[idxTeplota] + "°C | " + otacky[idxOtacky] + " ot. | " + znecistenia[idxZnecistenie];
     document.getElementById("disp-program").innerText = programy[idxProgram];
     document.getElementById("disp-parametre").innerText = teploty[idxTeplota] + "°C | " + otacky[idxOtacky] + " ot.";
     document.getElementById("disp-stav").innerText = znecistenia[idxZnecistenie];
@@ -227,7 +222,7 @@
 
   function zapniVypni() {
     zapnuta = !zapnuta;
-    const pracka = document.getElementById("pracka");
+    var pracka = document.getElementById("pracka");
     if (zapnuta) {
       pracka.classList.add("zapnute");
       aktualizujDisplej();
@@ -267,7 +262,7 @@
   function prepniZasobnik() {
     if (perie) return;
     zasobnikOtvoreny = !zasobnikOtvoreny;
-    const zasobnik = document.getElementById("zasobnik");
+    var zasobnik = document.getElementById("zasobnik");
     if (zasobnikOtvoreny) {
       zasobnik.classList.add("zasobnik-otvoreny");
     } else {
@@ -277,14 +272,14 @@
 
   function pridajPrasok() {
     maPrasok = true;
-    const btn = document.getElementById("btn-prasok");
+    var btn = document.getElementById("btn-prasok");
     btn.innerText = "✓ Prášok";
     btn.classList.add("btn-hotovo");
   }
 
   function pridajAvivaz() {
     maAvivaz = true;
-    const btn = document.getElementById("btn-avivaz");
+    var btn = document.getElementById("btn-avivaz");
     btn.innerText = "✓ Aviváž";
     btn.classList.add("btn-hotovo");
   }
@@ -297,9 +292,9 @@
     if (zasobnikOtvoreny) prepniZasobnik();
 
     perie = !perie;
-    const bubon = document.getElementById("bubon");
-    const voda = document.getElementById("hladina-vody");
-    const pena = document.getElementById("pena");
+    var bubon = document.getElementById("bubon");
+    var voda = document.getElementById("hladina-vody");
+    var pena = document.getElementById("pena");
 
     if (perie) {
       document.getElementById("disp-stav").innerText = "PERIE SA...";
@@ -307,7 +302,7 @@
       voda.style.height = "45%";
       if (maPrasok) pena.style.height = maAvivaz ? "35%" : "20%";
 
-      let smerDoprava = true;
+      var smerDoprava = true;
       bubon.classList.add("toc-doprava");
 
       intervalPrania = setInterval(function() {
@@ -345,14 +340,16 @@
     document.getElementById("hladina-vody").style.height = "0%";
     document.getElementById("pena").style.height = "0%";
 
-const b1 = document.getElementById("btn-prasok");
-b1.innerText = "+ Prášok";
-b1.classList.remove("btn-hotovo");
-const b2 = document.getElementById("btn-avivaz");
-b2.innerText = "+ Aviváž";
-b2.classList.remove("btn-hotovo");
-if (zapnuta) aktualizujDisplej();
-}
+    var b1 = document.getElementById("btn-prasok");
+    b1.innerText = "+ Prášok";
+    b1.classList.remove("btn-hotovo");
+
+    var b2 = document.getElementById("btn-avivaz");
+    b2.innerText = "+ Aviváž";
+    b2.classList.remove("btn-hotovo");
+
+    if (zapnuta) aktualizujDisplej();
+  }
 </script>
 </body>
 </html>
