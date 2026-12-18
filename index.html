@@ -8,28 +8,26 @@
   body {
     background-color: #1e242b;
     color: white;
-    font-family: 'Segoe UI', sans-serif;
+    font-family: sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
     margin: 0;
-    padding: 20px;
-    user-select: none;
+    padding: 15px;
   }
 
-  /* Kontajner pre práčku (pomer strán 800x1000) */
   .pracka-box {
     position: relative;
     width: 100%;
-    max-width: 450px;
+    max-width: 420px;
     aspect-ratio: 800 / 1000;
     background: #2b333d;
     border-radius: 20px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
     overflow: hidden;
   }
 
-  /* Všetky vrstvy z Procreate položené presne na seba */
+  /* Obrázky z Procreate - neblokujú klikanie */
   .vrstva {
     position: absolute;
     top: 0;
@@ -37,32 +35,23 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    pointer-events: none; /* kliknutia prejdú len na aktívne prvky */
+    pointer-events: none;
   }
 
-  /* Poradie vrstiev zdola nahor */
   #telo { z-index: 1; }
-  
-  /* Bubon - uprav si veľkosť a pozíciu v % ak si ho orezával */
-  #bubon {
-    z-index: 2;
-    transition: transform 0.5s ease-in-out;
-  }
+  #bubon { z-index: 2; }
 
-  /* Animácie otáčania bubna */
   @keyframes tocDoprava {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
   @keyframes tocDolava {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
   }
   .toc-doprava { animation: tocDoprava 2.5s linear infinite; }
   .toc-dolava { animation: tocDolava 2.5s linear infinite; }
-  .zmykanie { animation: tocDoprava 0.4s linear infinite; }
 
-  /* Voda a pena v bubne */
   #voda-efekt {
     position: absolute;
     z-index: 3;
@@ -79,137 +68,137 @@
     bottom: 0;
     width: 100%;
     height: 0%;
-    background: rgba(56, 189, 248, 0.35);
-    transition: height 2s ease;
+    background: rgba(56, 189, 248, 0.4);
+    transition: height 1.5s ease;
   }
   #pena {
     position: absolute;
     bottom: 0;
     width: 100%;
     height: 0%;
-    background: radial-gradient(circle, rgba(255,255,255,0.8) 20%, transparent 70%);
-    transition: height 2s ease;
+    background: radial-gradient(circle, rgba(255,255,255,0.85) 20%, transparent 70%);
+    transition: height 1.5s ease;
   }
 
   #dvere { z-index: 4; }
   #displej { z-index: 5; }
 
-  /* Text na displeji - pozíciu v % doladíme podľa tvojho obrázka */
   #displej-text {
     position: absolute;
     z-index: 6;
-    top: 10%;
+    top: 8%;
     left: 55%;
-    width: 30%;
+    width: 35%;
     color: #38bdf8;
     font-family: monospace;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
-    text-shadow: 0 0 8px #38bdf8;
-    opacity: 0; /* keď je práčka vypnutá, displej nesvieti */
+    text-shadow: 0 0 6px #38bdf8;
+    opacity: 0;
     transition: opacity 0.3s;
     pointer-events: none;
   }
   .zapnute #displej-text { opacity: 1; }
 
-  /* Zásobník na prášok */
   #zasobnik {
     z-index: 7;
-    pointer-events: auto;
-    cursor: pointer;
     transition: transform 0.4s ease;
   }
   .zasobnik-otvoreny {
-    transform: translate(-15px, 25px) scale(1.03);
+    transform: translate(-12px, 20px) scale(1.03);
   }
 
-  /* Koliesko a tlačidlá */
   #koliesko {
     z-index: 8;
-    pointer-events: auto;
-    cursor: pointer;
     transition: transform 0.3s ease;
   }
-  .tlacidlo {
-    z-index: 9;
-    pointer-events: auto;
-    cursor: pointer;
-    transition: transform 0.1s, filter 0.2s;
-  }
-  .tlacidlo:active {
-    transform: scale(0.96) translateY(2px);
-    filter: brightness(1.3);
-  }
+  .tlacidlo-img { z-index: 9; }
 
-  /* Panel na pridanie prášku/aviváže (zobrazí sa po otvorení zásobníka) */
-  #davkovac-popup {
-    display: none;
+  /* Ovládací panel pod práčkou na okamžité otestovanie + klikanie priamo na práčku */
+  .ovladanie-lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
     margin-top: 15px;
-    background: #2b333d;
-    padding: 15px;
-    border-radius: 12px;
-    gap: 10px;
-    border: 1px solid #38bdf8;
+    max-width: 420px;
   }
-  button.akcia {
-    background: #38bdf8;
-    color: #0f172a;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 8px;
+  button.btn {
+    background: #334155;
+    color: white;
+    border: 1px solid #475569;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
   }
-  button.akcia.hotovo {
-    background: #22c55e;
-    color: white;
+  button.btn:active { transform: scale(0.95); }
+  button.btn-power { background: #ef4444; border-color: #f87171; }
+  button.btn-start { background: #22c55e; border-color: #4ade80; color: #052e16; }
+  button.btn-hotovo { background: #0284c7; border-color: #38bdf8; }
+
+  #stav-riadok {
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #0f172a;
+    border-radius: 8px;
+    color: #38bdf8;
+    font-family: monospace;
+    font-size: 14px;
+    text-align: center;
   }
 </style>
 </head>
 <body>
 
   <div class="pracka-box" id="pracka">
-    <!-- Tvoje obrázky z Procreate -->
-    <img src="telo.png" id="telo" class="vrstva" alt="Telo práčky">
-    <img src="bubon.png" id="bubon" class="vrstva" alt="Bubon">
+    <img src="telo.png" id="telo" class="vrstva" alt="">
+    <img src="bubon.png" id="bubon" class="vrstva" alt="">
     
-    <!-- Voda a pena -->
     <div id="voda-efekt">
       <div id="hladina-vody"></div>
       <div id="pena"></div>
     </div>
 
-    <img src="dvere.png" id="dvere" class="vrstva" alt="Dvere">
-    <img src="displej.png" id="displej" class="vrstva" alt="Displej">
+    <img src="dvere.png" id="dvere" class="vrstva" alt="">
+    <img src="displej.png" id="displej" class="vrstva" alt="">
     
-    <!-- Digitálny text na displeji -->
     <div id="displej-text">
       <div id="disp-program">BAVLNA</div>
       <div id="disp-parametre">40°C | 1000 ot.</div>
-      <div id="disp-stav">Znečistenie: Stredne</div>
-      <div id="disp-cas">Čas: 01:15</div>
+      <div id="disp-stav">Stredne špinavé</div>
+      <div id="disp-cas">01:15</div>
     </div>
 
-    <img src="zasobnik.png" id="zasobnik" class="vrstva" alt="Zásobník" onclick="prepniZasobnik()">
-    <img src="koliesko.png" id="koliesko" class="vrstva" alt="Koliesko" onclick="otocKoliesko()">
-    
-    <!-- Tlačidlá -->
-    <img src="power.png" id="power" class="vrstva tlacidlo" alt="Zapnúť/Vypnúť" onclick="zapniVypni()">
-    <img src="tl1.png" id="tl1" class="vrstva tlacidlo" alt="Štart/Pauza" onclick="startPauza()">
-    <img src="tl2.png" id="tl2" class="vrstva tlacidlo" alt="Teplota" onclick="zmenTeplotu()">
-    <img src="tl3.png" id="tl3" class="vrstva tlacidlo" alt="Otáčky" onclick="zmenOtacky()">
-    <img src="tl4.png" id="tl4" class="vrstva tlacidlo" alt="Znečistenie" onclick="zmenZnecistenie()">
-    <img src="tl5.png" id="tl5" class="vrstva tlacidlo" alt="Reštart" onclick="restartPracky()">
+    <img src="zasobnik.png" id="zasobnik" class="vrstva" alt="">
+    <img src="koliesko.png" id="koliesko" class="vrstva" alt="">
+    <img src="power.png" id="power" class="vrstva tlacidlo-img" alt="">
+    <img src="tl1.png" id="tl1" class="vrstva tlacidlo-img" alt="">
+    <img src="tl2.png" id="tl2" class="vrstva tlacidlo-img" alt="">
+    <img src="tl3.png" id="tl3" class="vrstva tlacidlo-img" alt="">
+    <img src="tl4.png" id="tl4" class="vrstva tlacidlo-img" alt="">
+    <img src="tl5.png" id="tl5" class="vrstva tlacidlo-img" alt="">
   </div>
 
-  <!-- Ovládanie prášku a aviváže po kliknutí na zásobník -->
-  <div id="davkovac-popup">
-    <button class="akcia" id="btn-prasok" onclick="pridajPrasok()">+ Nasypať prášok</button>
-    <button class="akcia" id="btn-avivaz" onclick="pridajAvivaz()">+ Naliať aviváž</button>
+  <!-- Stavový displej pod práčkou -->
+  <div id="stav-riadok">Práčka je vypnutá (stlač Power)</div>
+
+  <!-- Tlačidlá na ovládanie -->
+  <div class="ovladanie-lista">
+    <button class="btn btn-power" onclick="zapniVypni()">⏻ Power</button>
+    <button class="btn" onclick="otocKoliesko()">↻ Program</button>
+    <button class="btn btn-start" onclick="startPauza()">▶ Štart / Pauza</button>
+    <button class="btn" onclick="zmenTeplotu()">🌡 Teplota</button>
+    <button class="btn" onclick="zmenOtacky()">⚡ Otáčky</button>
+    <button class="btn" onclick="zmenZnecistenie()">👕 Špina</button>
+    <button class="btn" onclick="prepniZasobnik()">📥 Zásobník</button>
+    <button class="btn" id="btn-prasok" onclick="pridajPrasok()">+ Prášok</button>
+    <button class="btn" id="btn-avivaz" onclick="pridajAvivaz()">+ Aviváž</button>
+    <button class="btn" onclick="restartPracky()">↺ Reštart</button>
   </div>
 
 <script>
-  // Stav práčky
   let zapnuta = false;
   let perie = false;
   let zasobnikOtvoreny = false;
@@ -217,27 +206,23 @@
   let maAvivaz = false;
   let intervalPrania = null;
 
-  // Možnosti nastavení (opravené polia)
-  const programy = ["BAVLNA", "SYNTETIKA", "RÝCHLE 15", "JEMNÉ", "ŽMÝKANIE"];
-  const teploty =;
-  const otacky =;
-  const znecistenia = ["Málo", "Stredne", "Veľmi"];
+  const programy = new Array("BAVLNA", "SYNTETIKA", "RÝCHLE 15", "JEMNÉ", "ŽMÝKANIE");
+  const teploty = new Array("20", "30", "40", "60", "90");
+  const otacky = new Array("400", "800", "1000", "1200", "1400");
+  const znecistenia = new Array("Málo špinavé", "Stredne špinavé", "Veľmi špinavé");
 
   let idxProgram = 0;
-  let idxTeplota = 2; // 40°C
-  let idxOtacky = 2;  // 1000 ot.
-  let idxZnecistenie = 1; // Stredne
+  let idxTeplota = 2;
+  let idxOtacky = 2;
+  let idxZnecistenie = 1;
   let uholKolieska = 0;
 
   function aktualizujDisplej() {
+    const info = programy[idxProgram] + " | " + teploty[idxTeplota] + "°C | " + otacky[idxOtacky] + " ot. | " + znecistenia[idxZnecistenie];
     document.getElementById("disp-program").innerText = programy[idxProgram];
-    document.getElementById("disp-parametre").innerText = `${teploty[idxTeplota]}°C | ${otacky[idxOtacky]} ot.`;
-    document.getElementById("disp-stav").innerText = `Špina: ${znecistenia[idxZnecistenie]}`;
-    
-    let zakladnyCas = 45 + (idxProgram * 15) + (idxZnecistenie * 20);
-    let hodiny = Math.floor(zakladnyCas / 60);
-    let minuty = zakladnyCas % 60;
-    document.getElementById("disp-cas").innerText = `Čas: 0${hodiny}:${minuty < 10 ? '0'+minuty : minuty}`;
+    document.getElementById("disp-parametre").innerText = teploty[idxTeplota] + "°C | " + otacky[idxOtacky] + " ot.";
+    document.getElementById("disp-stav").innerText = znecistenia[idxZnecistenie];
+    document.getElementById("stav-riadok").innerText = info;
   }
 
   function zapniVypni() {
@@ -249,6 +234,7 @@
     } else {
       pracka.classList.remove("zapnute");
       zastavBubon();
+      document.getElementById("stav-riadok").innerText = "Práčka je vypnutá";
     }
   }
 
@@ -256,7 +242,7 @@
     if (!zapnuta || perie) return;
     idxProgram = (idxProgram + 1) % programy.length;
     uholKolieska += 36;
-    document.getElementById("koliesko").style.transform = `rotate(${uholKolieska}deg)`;
+    document.getElementById("koliesko").style.transform = "rotate(" + uholKolieska + "deg)";
     aktualizujDisplej();
   }
 
@@ -282,33 +268,32 @@
     if (perie) return;
     zasobnikOtvoreny = !zasobnikOtvoreny;
     const zasobnik = document.getElementById("zasobnik");
-    const popup = document.getElementById("davkovac-popup");
-    
     if (zasobnikOtvoreny) {
       zasobnik.classList.add("zasobnik-otvoreny");
-      popup.style.display = "flex";
     } else {
       zasobnik.classList.remove("zasobnik-otvoreny");
-      popup.style.display = "none";
     }
   }
 
   function pridajPrasok() {
     maPrasok = true;
     const btn = document.getElementById("btn-prasok");
-    btn.innerText = "✓ Prášok pridaný";
-    btn.classList.add("hotovo");
+    btn.innerText = "✓ Prášok";
+    btn.classList.add("btn-hotovo");
   }
 
   function pridajAvivaz() {
     maAvivaz = true;
     const btn = document.getElementById("btn-avivaz");
-    btn.innerText = "✓ Aviváž pridaná";
-    btn.classList.add("hotovo");
+    btn.innerText = "✓ Aviváž";
+    btn.classList.add("btn-hotovo");
   }
 
   function startPauza() {
-    if (!zapnuta) return;
+    if (!zapnuta) {
+      document.getElementById("stav-riadok").innerText = "Najprv zapni práčku tlačidlom Power!";
+      return;
+    }
     if (zasobnikOtvoreny) prepniZasobnik();
 
     perie = !perie;
@@ -318,13 +303,14 @@
 
     if (perie) {
       document.getElementById("disp-stav").innerText = "PERIE SA...";
+      document.getElementById("stav-riadok").innerText = "PERIE SA: " + programy[idxProgram];
       voda.style.height = "45%";
       if (maPrasok) pena.style.height = maAvivaz ? "35%" : "20%";
 
       let smerDoprava = true;
       bubon.classList.add("toc-doprava");
 
-      intervalPrania = setInterval(() => {
+      intervalPrania = setInterval(function() {
         bubon.classList.remove("toc-doprava", "toc-dolava");
         void bubon.offsetWidth;
         if (smerDoprava) {
@@ -337,6 +323,7 @@
 
     } else {
       document.getElementById("disp-stav").innerText = "PAUZA";
+      document.getElementById("stav-riadok").innerText = "PAUZA";
       zastavBubon();
     }
   }
@@ -344,7 +331,7 @@
   function zastavBubon() {
     perie = false;
     clearInterval(intervalPrania);
-    document.getElementById("bubon").classList.remove("toc-doprava", "toc-dolava", "zmykanie");
+    document.getElementById("bubon").classList.remove("toc-doprava", "toc-dolava");
   }
 
   function restartPracky() {
@@ -358,13 +345,11 @@
     document.getElementById("hladina-vody").style.height = "0%";
     document.getElementById("pena").style.height = "0%";
 
-    document.getElementById("btn-prasok").innerText = "+ Nasypať prášok";
-    document.getElementById("btn-prasok").classList.remove("hotovo");
-    document.getElementById("btn-avivaz").innerText = "+ Naliať aviváž";
-    document.getElementById("btn-avivaz").classList.remove("hotovo");
-
-    if (zapnuta) aktualizujDisplej();
-  }
-</script>
-</body>
-</html>
+const b1 = document.getElementById("btn-prasok");
+b1.innerText = "+ Prášok";
+b1.classList.remove("btn-hotovo");
+const b2 = document.getElementById("btn-avivaz");
+b2.innerText = "+ Aviváž";
+b2.classList.remove("btn-hotovo");
+if (zapnuta) aktualizujDisplej();
+}
